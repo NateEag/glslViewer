@@ -2125,34 +2125,34 @@ void commandsInit() {
 
 void printUsage(char * executableName) {
     std::cerr << about << "\n" << std::endl;
-    std::cerr << "This is a flexible console-base OpenGL Sandbox to display 2D/3D GLSL shaders without the need of an UI. You can definitely make your own IDE or UI that communicates back/forth with glslViewer thought the standard POSIX console In/Out or OSC.\n" << std::endl;
+    std::cerr << "This is a flexible console-based OpenGL Sandbox to display 2D/3D GLSL shaders without writing a custom UI. You can definitely make your own IDE or UI on top of glslViewer by communicating back and forth with glslViewer through the standard POSIX console In/Out or OSC.\n" << std::endl;
     std::cerr << "For more information:"<< std::endl;
     std::cerr << "  - refer to repository wiki https://github.com/patriciogonzalezvivo/glslViewer/wiki"<< std::endl;
-    std::cerr << "  - joing the #glslViewer channel in https://shader.zone/\n"<< std::endl;
+    std::cerr << "  - join the #glslViewer channel in https://shader.zone/\n"<< std::endl;
     std::cerr << "Usage:"<< std::endl;
     std::cerr << "          " << executableName << " <frag_shader>.frag [<vert_shader>.vert <geometry>.obj|ply|stl|glb|gltf]\n" << std::endl;
     std::cerr << "Optional arguments:\n"<< std::endl;
     std::cerr << "      <texture>.(png/tga/jpg/bmp/psd/gif/exr/hdr/mov/mp4/rtsp/rtmp/etc)   # load and assign texture to uniform u_tex<N>" << std::endl;
-    std::cerr << "      -<uniform_name> <texture>.(png/tga/jpg/bmp/psd/gif/exr/hdr)         # load a textures with a custom name" << std::endl;
-    std::cerr << "      --video <video_device_number>   # open video device allocated wit that particular id" << std::endl;
-    std::cerr << "      --audio [<capture_device_id>]   # open audio capture device as sampler2D texture " << std::endl;
-    std::cerr << "      -C <enviromental_map>.(png/tga/jpg/bmp/psd/gif/hdr)     # load a env. map as cubemap" << std::endl;
-    std::cerr << "      -c <enviromental_map>.(png/tga/jpg/bmp/psd/gif/hdr)     # load a env. map as cubemap but hided" << std::endl;
-    std::cerr << "      -sh <enviromental_map>.(png/tga/jpg/bmp/psd/gif/hdr)    # load a env. map as spherical harmonics array" << std::endl;
+    std::cerr << "      -<uniform_name> <texture>.(png/tga/jpg/bmp/psd/gif/exr/hdr)         # load a texture to a custom uniform name" << std::endl;
+    std::cerr << "      --video <video_device_number>   # open video device allocated with that particular id" << std::endl;
+    std::cerr << "      --audio [<capture_device_id>]   # open audio capture device as sampler2D texture" << std::endl;
+    std::cerr << "      -C <environmental_map>.(png/tga/jpg/bmp/psd/gif/hdr)     # load a env. map as cubemap" << std::endl;
+    std::cerr << "      -c <environmental_map>.(png/tga/jpg/bmp/psd/gif/hdr)     # load a env. map as cubemap but hidden" << std::endl;
+    std::cerr << "      -sh <environmental_map>.(png/tga/jpg/bmp/psd/gif/hdr)    # load a env. map as spherical harmonics array" << std::endl;
     std::cerr << "      -vFlip                      # all textures after will be flipped vertically" << std::endl;
-    std::cerr << "      -x <pixels>                 # set the X position of the window on the screen" << std::endl;
-    std::cerr << "      -y <pixels>                 # set the Y position of the window on the screen" << std::endl;
-    std::cerr << "      -s  or --size <pixels>      # set width and height of the window" << std::endl;
-    std::cerr << "      -w  or --width <pixels>     # set the width of the window" << std::endl;
-    std::cerr << "      -h  or --height <pixels>    # set the height of the window" << std::endl;
-#if defined(DRIVER_GBM) 
+    std::cerr << "      -x <pixels>                 # set window's X position on the screen" << std::endl;
+    std::cerr << "      -y <pixels>                 # set window's Y position on the screen" << std::endl;
+    std::cerr << "      -s  or --size <pixels>      # set window's width and height" << std::endl;
+    std::cerr << "      -w  or --width <pixels>     # set window's width" << std::endl;
+    std::cerr << "      -h  or --height <pixels>    # set window's height" << std::endl;
+#if defined(DRIVER_GBM)
     std::cerr << "      -d  or --display <display>  # open specific display port. Ex: -d /dev/dri/card1" << std::endl;
 #endif
 #if !defined(DRIVER_GLFW)
     std::cerr << "      -m  or --mouse <mouse>      # open specific mouse port. Ex: -d /dev/input/mice" << std::endl;
 #endif
     std::cerr << "      -f  or --fullscreen         # load the window in fullscreen" << std::endl;
-    std::cerr << "      -l  or --life-coding        # live code mode, where the billboard is allways visible" << std::endl;
+    std::cerr << "      -l  or --life-coding        # live code mode, where the billboard is always visible" << std::endl;
     std::cerr << "      -ss or --screensaver        # screensaver mode, any pressed key will exit" << std::endl;
     std::cerr << "      --headless                  # headless rendering" << std::endl;
     std::cerr << "      --nocursor                  # hide cursor" << std::endl;
@@ -2166,7 +2166,7 @@ void printUsage(char * executableName) {
     std::cerr << "      -I<include_folder>          # add an include folder to default for #include files" << std::endl;
     std::cerr << "      -D<define>                  # add system #defines directly from the console argument" << std::endl;
     std::cerr << "      -p <OSC_port>               # open OSC listening port" << std::endl;
-    std::cerr << "      -e  or -E <command>         # execute command when start. Multiple -e commands can be stack" << std::endl;
+    std::cerr << "      -e  or -E <command>         # execute command on start. Multiple -e commands can be stacked" << std::endl;
     std::cerr << "      -v  or --version            # return glslViewer version" << std::endl;
     std::cerr << "      --verbose                   # turn verbose outputs on" << std::endl;
     std::cerr << "      --help                      # print help for one or all command" << std::endl;
